@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Зачётка</string>
+    <string name="title_activity_main">Зачётка</string>
+    <string name="package_name">com.kirill.zachetka</string>
+    <string name="custom_url_scheme">com.kirill.zachetka</string>
+</resources>

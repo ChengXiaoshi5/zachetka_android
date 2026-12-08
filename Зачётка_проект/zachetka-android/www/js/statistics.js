@@ -1,0 +1,10 @@
+function learned(qs=catalog.questions.map(q => question(q.id))) { return qs.filter(q => correct(q,state.answers[q.id])).length; }
+function mistakes(qs=catalog.questions.map(q => question(q.id))) { return qs.filter(q => state.answers[q.id] && !correct(q,state.answers[q.id])); }
+function historyRow(r) {
+  const percent=Math.round(100*r.correct/r.ids.length);
+  return `<button class="history-row" data-action="result" data-id="${r.id}"><span class="history-title">${escape(subjectById.get(r.subjectId).title)}</span>${icon('arrow')}<div class="history-summary"><strong class="history-score">${r.correct} из ${r.ids.length}</strong><span class="z-badge ${percent>=70?'green':'red'}">${percent}%</span></div><span class="history-date">${dateText(r.date)}</span></button>`;
+}
+function transcriptPage() {
+ const subjects=catalog.subjects.filter(s=>!statsSemester||s.semester===statsSemester),ids=new Set(subjects.map(s=>s.id)),qs=subjects.flatMap(s=>questionsFor(s.id)),rs=state.results.filter(r=>ids.has(r.subjectId));
+ shell('Ведомость',`${panel(`<div class="caption">Общий прогресс</div><div class="metric">${learned(qs)} / ${qs.length}</div><div class="z-progress"><i style="width:${qs.length?100*learned(qs)/qs.length:0}%"></i></div><p class="caption">Освоено вопросов</p><div class="split"><span>Тестов: <b>${rs.length}</b></span><span>Ошибок: <b>${mistakes(qs).length}</b></span></div>`)}<div class="chips">${[0,...catalog.semesters.map(s=>s.id)].map(n=>`<button class="z-chip ${statsSemester===n?'active':''}" data-action="stats-semester" data-id="${n}">${n||'Все'}</button>`).join('')}</div>${btn('Работа над ошибками','all-mistakes','','secondary')}<h2>История проверок</h2>${rs.length?rs.map(historyRow).join(''):panel('<p class="caption">Пройдите первый тест. Результат появится здесь.</p>')}<h2>По дисциплинам</h2>${subjects.map(s=>row(s.title,`${learned(questionsFor(s.id))} / ${questionsFor(s.id).length} освоено\n${s.semester} семестр`,'subject',`data-id="${s.id}"`)).join('')}`,{tab:'transcript',backButton:false});
+}

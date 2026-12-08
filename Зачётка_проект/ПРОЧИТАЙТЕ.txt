@@ -1,0 +1,8 @@
+Зачётка — исходники и сборка для Android
+
+Зачётка-Android-debug.apk — готовая тестовая сборка.
+zachetka-android/www — веб-интерфейс Framework7.
+zachetka-android/android — проект Android/Capacitor.
+Презентации — подготовленные разделы для защиты.
+
+Для пересборки: установите Node.js, JDK 21 и Android SDK; в папке zachetka-android выполните npm install, npm run sync, npm run build:apk.
